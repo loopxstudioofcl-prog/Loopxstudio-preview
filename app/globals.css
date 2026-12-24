@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --breakpoint-3.5xl: 100rem;  /* 1600px */
+  --breakpoint-3xl: 120rem;  /* 1920px */
+  --breakpoint-4xl: 140rem;  /* 2240px */
+  --breakpoint-5xl: 160rem;  /* 2560px */
+}
+
+@font-face {
+  font-family: "MyCustomFont";
+  src: url("/fonts/ObviouslyDemo-Regular.otf") format("truetype");
+  font-weight: 100 900;   /* full variable range */
+  font-style: normal;
+  font-display: swap;
+}
+
+
+/* Basic resets */
+html,body,#__next {
+  height: 100%;
+}
+
+body {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #0f1724;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  background: #fff;
+}
+
+/* Anton helper class */
+.font-anton { font-family: 'Anton', sans-serif; }
+
+/* Utility for neon strip in hero */
+.hero-strip {
+  background: linear-gradient(90deg, rgba(155,255,0,1), rgba(120,240,0,1));
+}
+
+.char {
+  background-image: linear-gradient(#c7ff4d, #c7ff4d);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.25s ease-out;
+}
+
+.sticky-cards{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #fff;
+}
+
+.sticky-card{
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  background-color: white;
+  color: black;
+  padding: 1.5rem;
+  display: flex;
+  gap: 3rem;
+  will-change: transform;
+}
+
+.sticky-card::after{
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: var(--after-opacity, 0);
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sticky-card-index{
+  flex: 2;
+  font-size: 100px;
+  font-weight: 700;
+}
+
+.sticky-card-content{
+  flex: 4;
+  padding-top: 1.5rem;
+}
+
+.sticky-card-content-wrapper{
+  width: 75%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.sticky-card-header{
+  width: 75%;
+}
+
+.sticky-card-img img {
+  aspect-ratio: 5/3;
+}
+
+.sticky-card-copy{
+  display: flex;
+  gap: 1.5rem;
+}
+
+.sticky-card-copy-title{
+  flex: 2;
+}
+
+.sticky-card-copy-description{
+  flex: 4;
+}
+
+.sticky-card-copy-title p {
+  text-transform: uppercase;
+  font-weight: 650;
+}
+
+/* Basic container */
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 20px;
+}
+
+.mobile-break {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mobile-break {
+    display: block;
+  }
+  .sticky-card-index{
+    font-size: 85px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sticky-card {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sticky-card-content-wrapper{
+    width: 100%;
+  }
+
+  .sticky-card-copy{
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .sticky-card-index{
+    flex: 1;
+  }
+}
+
+/* @media (min-width: 768px) and (max-width: 1024px) and (orientation: portrait) {
+} */
+
